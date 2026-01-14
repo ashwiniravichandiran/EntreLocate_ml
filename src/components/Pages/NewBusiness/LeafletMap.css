@@ -1,0 +1,58 @@
+.leaflet-map-container {
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e5e7eb;
+}
+
+.custom-div-icon .custom-marker {
+  background-color: #4a3af0;
+  color: white;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  animation: markerBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes markerBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.popup-content {
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.popup-content h2 {
+  font-size: 18px;
+  color: #2d51f6;
+  margin-bottom: 6px;
+}
+
+.popup-content p {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+.popup-content button {
+  padding: 8px 16px;
+  background-color: #5c29f2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.popup-content button:hover {
+  background-color: #4a1fd1;
+}

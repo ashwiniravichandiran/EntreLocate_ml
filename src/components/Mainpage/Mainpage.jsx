@@ -3,9 +3,12 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Mainpage.css";
-import { auth, db } from "C:\\Users\\balas\\Documents\\EntreLocate\\entreloc\\src\\firebaseConfig";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { auth, db } from "../../firebaseConfig.js";
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 import Newnavbar from "../Newnavbar/Newnavbar"
+import busi from "../../assets/bus.png";
+import loc from "../../assets/loc.png";
+import track from "../../assets/grow.png";
 
 const Mainpage = () => {
   const [popupAOpen, setPopupAOpen] = useState(false);
@@ -173,7 +176,7 @@ const Mainpage = () => {
       <Newnavbar/>
       <div className="chumma"></div>
       <section className="sec1">
-        <img src="" alt="loc" />
+        <img src={loc} alt="loc" />
         <div className="loc-content">
           <h1>Smart Location Finder</h1>
           <p>Unlock the best locations to launch your business with AI-driven insights and interactive maps.</p>
@@ -193,11 +196,11 @@ const Mainpage = () => {
             click here
           </button>
         </div>
-        <img src="" alt="loc" />
+        <img src={busi} alt="loc" />
       </section>
       <div className="chumma"></div>
       <section className="sec3">
-        <img src="" alt="loc" />
+        <img src={track} alt="loc" />
         <div className="loc-content">
           <h1> Growth Tracker</h1>
           <p>Track profits, expenses, and trends in a sleek, visual way to grow your business smarter.</p>

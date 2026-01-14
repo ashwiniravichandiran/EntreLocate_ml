@@ -1,8 +1,10 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AppBar, Toolbar, Typography, Button } from "@mui/material";
-import { auth, db } from "C:\\Users\\balas\\Documents\\EntreLocate\\entreloc\\src\\firebaseConfig";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+// Fixed import paths - use relative paths instead of absolute Windows paths
+import { auth, db } from "../../firebaseConfig.js";
+import { doc, getDoc, setDoc } from "firebase/firestore"; // Use official Firebase SDK
 import logo from "../../assets/logo.png";
 import heroImage from "../../assets/hero.png";
 
@@ -148,5 +150,4 @@ const Home = () => {
 };
 
 export default Home;
-
 

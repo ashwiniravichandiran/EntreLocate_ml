@@ -1,66 +1,52 @@
-/* .details-container {
-    display: flex;
-    height: 100vh;
-  }
-  
-  .details-left {
-    flex: 1;
-    padding: 20px;
-    background-color: #f5f5f5;
-    overflow-y: auto;
-  }
-  
-  .details-right {
-    flex: 1;
-    padding: 0;
-  }
-  
-  .details-left h2 {
-    color: #333;
-  }
-  
-  .details-left ul {
-    list-style: none;
-    padding: 0;
-  }
-  
-  .details-left ul li {
-    background-color: #e0f7fa;
-    padding: 10px;
-    margin: 5px 0;
-    border-radius: 5px;
-  }
-   */
+.cluster-details-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
 
-   .details-container {
-    display: flex;
-    gap: 20px;
-    padding: 20px;
-  }
-  
-  .details-left {
-    flex: 1;
-  }
-  
-  .details-right {
-    flex: 2;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  
-  .details-left h2 {
-    color: #333;
-  }
-  
-  .details-left ul {
-    list-style: none;
-    padding: 0;
-  }
-  
-  .details-left ul li {
-    background-color: #e0f7fa;
-    padding: 10px;
-    margin: 5px 0;
-    border-radius: 5px;
-  }
+/* Cluster title */
+.cluster-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+/* Sections */
+.cluster-section {
+  margin-bottom: 12px;
+}
+
+.cluster-section h4 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #a7a7a7;
+  margin-bottom: 6px;
+}
+
+/* Neighborhood list */
+.cluster-section ul {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.cluster-section li {
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+/* Traffic text */
+.traffic {
+  font-size: 15px;
+  color: #c5c5c5;
+}
+
+/* Map */
+.map-wrapper {
+  margin-top: 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}

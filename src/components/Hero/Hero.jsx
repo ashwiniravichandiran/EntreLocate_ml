@@ -1,12 +1,17 @@
+
 import React, { useRef, useState } from "react";
 import "./Hero.css"; // Import CSS properly
 import img from "../../assets/cube.png";
 import { auth, db } from '../firebase/firebase';
-import { createUserWithEmailAndPassword, sendEmailVerification, signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
+// Fixed imports - use relative paths and correct function names
+import { signUpWithEmailAndPassword } from '../firebase/auth';
+import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore'; // Fixed import path
 import { FaUser, FaLock, FaEnvelope } from "react-icons/fa";
 import Signinwithgoogle from '../Signinwithgoogle';
 import { useNavigate } from 'react-router-dom';
+import page1 from '../../assets/pg1.png';
+import logo from "../../assets/newlogob.png";
 
 const Hero = () => {
   // Creating references for sections
@@ -71,10 +76,9 @@ const Hero = () => {
     
     if (Object.keys(validationErrors).length === 0) {
       try {
-        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        const user = userCredential.user;
+        // Use the correct function from your auth.js
+        const user = await signUpWithEmailAndPassword(email, password);
         
-        await sendEmailVerification(user);
         alert('Verification email sent. Please check your inbox.');
 
         await setDoc(doc(db, "users", user.uid), {
@@ -145,7 +149,7 @@ const Hero = () => {
             <li onClick={() => scrollToSection(servicesRef)}>Services</li>
           </ul>
 
-          <img src="" className='logo' alt="logo"/>
+          <img src={logo} className='logo' alt="logo"/>
           <div className="log">
             <button onClick={() => setIsLoginModalOpen(true)}>log in</button>
           </div>
@@ -238,7 +242,7 @@ const Hero = () => {
           <div className="login-modal-content">
           <button 
               className="close-modal-btn" 
-              onClick={() => setIsSignupModalOpen(false)}
+              onClick={() => setIsLoginModalOpen(false)}
             >
               &times;
             </button>
@@ -313,7 +317,7 @@ const Hero = () => {
           </ul>
         </div>
         <div className='right-content'>
-          <img src="" className='pg2-pic' alt="pic"/>
+          <img src={page1} className='pg2-pic' alt="pic"/>
         </div>
       </section>
 

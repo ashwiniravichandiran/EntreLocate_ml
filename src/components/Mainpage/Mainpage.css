@@ -14,6 +14,8 @@
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
 }
+
+
 .mainpage{
     margin-top: 2.3cm;
 }
@@ -109,7 +111,7 @@
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     position: relative;
     height: 15cm;
-    background-image: url('C:\\Users\\balas\\Documents\\EntreLocate\\entreloc\\src\\assets\\popup-back.png');
+    background-image: url('D:\\ashu_programs\\React\\EntreLocate_ml\\src\\assets\\popup-back.png');
     background-position: right;
     background-size: contain;
     background-repeat: no-repeat;
