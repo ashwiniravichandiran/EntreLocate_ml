@@ -22,7 +22,9 @@ from concurrent.futures import ThreadPoolExecutor
 from sklearn.preprocessing import StandardScaler
 from shapely.ops import unary_union
 
-app = Flask(_name_)
+#Chennai, TN. NewYork, NY. Puducherry, TN
+
+app = Flask(__name__)
 CORS(app)
 
 async def get_latlong(address, api_key):
@@ -294,54 +296,6 @@ def make_json_serializable(data):
         return data
 
 
-# async def get_shops_in_bounding_box(min_lat, min_lon, max_lat, max_lon, limit=200):
-#     overpass_url = "http://overpass-api.de/api/interpreter"
-    
-#     overpass_query = f"""
-#     [out:json][timeout:25];
-#     (
-#       node["shop"]({min_lat},{min_lon},{max_lat},{max_lon});
-#       way["shop"]({min_lat},{min_lon},{max_lat},{max_lon});
-#       relation["shop"]({min_lat},{min_lon},{max_lat},{max_lon});
-#     );
-#     out center;
-#     """
-    
-#     async with aiohttp.ClientSession() as session:
-#         async with session.get(overpass_url, params={'data': overpass_query}) as response:
-#             if response.status != 200:
-#                 print(f"Failed to retrieve data. Status code: {response.status}")
-#                 return []
-            
-#             data = await response.json()
-            
-#             if 'elements' not in data:
-#                 print("No data found.")
-#                 return []
-            
-#             shops = data['elements']
-#             print(f"Found {len(shops)} shops. Processing up to {limit} shops...")
-            
-#             shop_data = []
-#             for shop in shops[:limit]:
-#                 if 'tags' in shop:
-#                     if 'center' in shop:
-#                         lat = shop['center']['lat']
-#                         lon = shop['center']['lon']
-#                     else:
-#                         lat = shop.get('lat')
-#                         lon = shop.get('lon')
-
-#                     if lat is not None and lon is not None:
-#                         shop_data.append({
-#                             'name': shop['tags'].get('name', 'Unnamed shop'),
-#                             'type': shop['tags'].get('shop', 'Unspecified'),
-#                             'lat': lat,
-#                             'lon': lon
-#                         })
-
-#             return shop_data
-
 async def get_shops_in_bounding_box(min_lat, min_lon, max_lat, max_lon, limit=200):
     """
     Fetch shops within a bounding box using the Overpass API.
@@ -478,14 +432,7 @@ def count_shops_by_category(shop_data):
     categories = [shop['generalized_category'] for shop in shop_data]
     return Counter(categories)
 def calculate_optimal_k(coordinates, max_k=10):
-    # wcss = []
-    # for k in range(1, max_k + 1):
-    #     kmeans = KMeans(n_clusters=k)
-    #     kmeans.fit(coordinates)
-    #     wcss.append(kmeans.inertia_)
-    # # Find the "elbow" point, where the WCSS begins to flatten out
-    # optimal_k = np.argmax(np.diff(wcss)) + 2  # Adding 2 because np.diff reduces length by 1
-    # print(f"Optimal K determined by Elbow Method: {optimal_k}")
+   
     def kmeans_inertia(k):
         kmeans = KMeans(n_clusters=k)
         kmeans.fit(coordinates)
@@ -499,37 +446,50 @@ def calculate_optimal_k(coordinates, max_k=10):
     return optimal_k
 
 def calculate_bounding_box(df):
-    south = df['lat'].min()
-    north = df['lat'].max()
-    west = df['lon'].min()
-    east = df['lon'].max()
-    return south, north, west, east
+   
+    south = df['lat'].min()  # minimum latitude
+    north = df['lat'].max()  # maximum latitude  
+    west = df['lon'].min()   # minimum longitude
+    east = df['lon'].max()   # maximum longitude
+    return south, north, west, east  # Fixed order: south, north, west, east
 
 def haversine_distance(lat1, lon1, lat2, lon2):
-    R = 6371  # Earth's radius in kilometers
-
     lat1, lon1, lat2, lon2 = map(np.radians, [lat1, lon1, lat2, lon2])
-    
+
     dlat = lat2 - lat1
     dlon = lon2 - lon1
-    
-    a = np.sin(dlat/2)*2 + np.cos(lat1) * np.cos(lat2) * np.sin(dlon/2)*2
-    c = 2 * np.arctan2(np.sqrt(a), np.sqrt(1-a))
-    
+    a = np.sin(dlat/2)**2 + np.cos(lat1) * np.cos(lat2) * np.sin(dlon/2)**2
+
+    a = np.clip(a, 0.0, 1.0)  # keep it safe
+
+    c = 2 * np.arcsin(np.sqrt(a))
+
+    R = 6371
     distance = R * c
-    return distance
+
+    return float(distance) if np.isfinite(distance) else 0.0
+
 
 def estimate_population(south, west, north, east):
-    # Calculate the area of the bounding box in square kilometers
+    """Estimate population for a bounding box"""
+    # Calculate distances
     width = haversine_distance(south, west, south, east)
     height = haversine_distance(south, west, north, west)
+
+    # Validate distances
+    if not np.isfinite(width) or not np.isfinite(height) or width <= 0 or height <= 0:
+        return 1000  # default fallback
+
     area = width * height
-    
-    # Estimate population based on area and average population density
-    # Using a rough estimate of 10,000 people per square km for urban areas
-    estimated_population = int(area * 16)
-    
+    if not np.isfinite(area) or area <= 0:
+        return 1000
+
+    # Population density ~16/km²
+    estimated_population = max(int(area * 16), 100)
     return estimated_population
+
+    
+ 
 
 # Function to get the best available name for each neighborhood
 def get_area_name(row):
@@ -637,8 +597,8 @@ def prepare_neighborhoods(city):
 
 def perform_analysis_business(new_york_df, k_optimal, category_to_clusters, neighborhoods):
     cluster_bounding_boxes = new_york_df.groupby('cluster').apply(
-        lambda x: pd.Series(calculate_bounding_box(x), index=['south', 'west', 'north', 'east'])
-    ).reset_index()
+    lambda x: pd.Series(calculate_bounding_box(x), index=['south', 'north', 'west', 'east'])
+).reset_index()
 
     print("Cluster Bounding Boxes:")
     print(cluster_bounding_boxes)
@@ -796,5 +756,5 @@ async def analyze_business():
     return jsonify(serializable_results)
 
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     app.run(debug=True)

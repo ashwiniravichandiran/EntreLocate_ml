@@ -1,6 +1,6 @@
 import React from 'react';
 import './Navbar.css';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logow.png';
 import { Button } from '@mui/material';
 
 const Navbar = ({ onLoginClick }) => {

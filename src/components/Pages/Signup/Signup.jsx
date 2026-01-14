@@ -2,9 +2,9 @@ import React, { useState } from 'react'; // Removed useEffect since it's not use
 import { useNavigate } from 'react-router-dom';
 import './Signup.css';
 import heroVideo from '../../../assets/hero1.mp4';
-import logo from 'C:\\Users\\balas\\Documents\\EntreLocate\\entreloc\\src\\assets\\logo.png';
-import Signinwithgoogle from 'C:\\Users\\balas\\Documents\\EntreLocate\\entreloc\\src\\components\\Signinwithgoogle.jsx';
-import { auth, db } from 'C:\\Users\\balas\\Documents\\EntreLocate\\entreloc\\src\\components\\firebase\\firebase'; // Firebase Auth and Firestore
+import logo from '../../../assets/logo.png';
+import Signinwithgoogle from '../../Signinwithgoogle';
+import { auth, db } from '../../firebase/firebase'; // Firebase Auth and Firestore
 import { createUserWithEmailAndPassword, sendEmailVerification } from 'firebase/auth'; // Firebase Auth methods
 import { doc, setDoc } from 'firebase/firestore'; // Firestore methods
 import { FaUser, FaLock, FaEnvelope } from "react-icons/fa";
@@ -67,7 +67,7 @@ const Signup = () => {
           await user.reload();
           if (user.emailVerified) {
             clearInterval(intervalId);
-            navigate('/home');
+            navigate('/');
           }
         }, 3000); // Check every 3 seconds
       } catch (error) {
